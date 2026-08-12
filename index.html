@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrueVIN Reports — Vehicle History &amp; Recall Lookup</title>
+<meta name="description" content="Decode any VIN for free, then unlock a full report covering recalls, safety complaints and title data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand"><span class="plate">VIN</span> TrueVIN Reports</div>
+    <nav class="site-nav">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#sources">Data sources</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="scanner">
+  <div class="container">
+    <div class="hero-eyebrow">// VIN decoder + recall lookup</div>
+    <h1>Know exactly what you're buying before you sign anything.</h1>
+    <p class="lede">Enter any 17-digit VIN to pull free factory specs instantly, then unlock the full report — open recalls, safety complaints, and title-brand indicators — for one flat fee.</p>
+
+    <div class="vin-scanner" id="scannerBox">
+      <div class="scan-line"></div>
+      <label for="vinInput">Vehicle identification number</label>
+      <div class="vin-scan-row">
+        <input id="vinInput" maxlength="17" placeholder="e.g. 1HGCM82633A004352" autocomplete="off" spellcheck="false">
+        <button class="btn btn-primary" id="decodeBtn">Decode free</button>
+      </div>
+      <div class="vin-hint">No card required for the free decode. 17 characters, no I, O or Q.</div>
+      <div class="decode-preview" id="decodePreview"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-eyebrow">Process</div>
+    <h2>Two steps, no account needed</h2>
+    <div class="spec-grid">
+      <div class="spec-card">
+        <div class="tag">STEP — DECODE</div>
+        <h3>Free instant decode</h3>
+        <p>Year, make, model, trim, engine and plant of manufacture, pulled live from the U.S. Department of Transportation's public VIN registry.</p>
+      </div>
+      <div class="spec-card">
+        <div class="tag">STEP — UNLOCK</div>
+        <h3>Pay once, unlock the report</h3>
+        <p>Pay securely with PayPal or a card. No subscription — one VIN, one report, yours to keep as a PDF-friendly page.</p>
+      </div>
+      <div class="spec-card">
+        <div class="tag">STEP — REVIEW</div>
+        <h3>Read the full picture</h3>
+        <p>Open recalls, safety complaints filed with regulators, and any available title-brand flags, laid out field by field.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing" style="background:#E7EAE8;">
+  <div class="container">
+    <div class="section-eyebrow">Pricing</div>
+    <h2>One flat price. No subscription.</h2>
+    <div class="price-panel">
+      <div>
+        <div class="amount">$9.95 <small>/ report</small></div>
+        <p style="margin-top:6px;">Covers one VIN. Includes recall history, complaint summary and title-brand check where data is available.</p>
+      </div>
+      <div style="min-width:220px;">
+        <span class="badge-warn">⚠ Report unlocks after payment</span>
+        <div id="paypal-button-container" style="margin-top:14px;"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sources">
+  <div class="container">
+    <div class="section-eyebrow">Transparency</div>
+    <h2>Where the data actually comes from</h2>
+    <p style="max-width:64ch;">
+      The free decode and recall data on this page come from public U.S. National Highway Traffic Safety Administration (NHTSA)
+      APIs — the same registry used across the industry. Title-brand history (salvage, flood, odometer rollback) is sourced
+      separately and its availability varies by state; where we don't have a confirmed record, the report says so rather than
+      guessing. See the <a href="#" id="sourcesLink">full data-sources note</a> in the footer.
+    </p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>TrueVIN Reports is an independent lookup tool and is not affiliated with NHTSA, any state DMV, or any automaker.
+    Vehicle specifications are sourced from NHTSA's public vPIC API. Recall and complaint data are sourced from NHTSA's
+    public Recalls and Complaints APIs. This report is informational and is not a substitute for an independent
+    pre-purchase inspection.</p>
+    <p>© <span id="year"></span> TrueVIN Reports.</p>
+  </div>
+</footer>
+
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+<script src="vin-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

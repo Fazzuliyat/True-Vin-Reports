@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vehicle Report — TrueVIN Reports</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="brand"><span class="plate">VIN</span> TrueVIN Reports</div>
+    <nav class="site-nav"><a href="index.html">New lookup</a></nav>
+  </div>
+</header>
+
+<div class="report-header">
+  <div class="container">
+    <div class="hero-eyebrow">// Full report</div>
+    <div class="report-vin" id="reportVin">—</div>
+  </div>
+</div>
+
+<div id="lockedNotice" class="section hidden">
+  <div class="container">
+    <h2>This report hasn't been unlocked yet</h2>
+    <p>We couldn't confirm payment for this VIN in this browser session. If you already paid, go back and use the
+    link from your confirmation, or contact support with your PayPal order ID.</p>
+    <p><a class="btn btn-primary" href="index.html" style="display:inline-block;text-decoration:none;">Back to lookup</a></p>
+  </div>
+</div>
+
+<main id="reportBody" class="section hidden">
+  <div class="container">
+
+    <h2 style="margin-bottom:4px;">Vehicle specifications</h2>
+    <p class="section-eyebrow" style="margin-bottom:20px;">Source: NHTSA vPIC public VIN registry</p>
+    <table class="data-table" id="specTable"></table>
+
+    <h2 style="margin-top:48px;">Open recalls</h2>
+    <div id="recallsList"></div>
+
+    <h2 style="margin-top:48px;">Safety complaints on file</h2>
+    <p id="complaintsSummary" class="section-eyebrow"></p>
+    <table class="data-table" id="complaintsTable"></table>
+
+    <h2 style="margin-top:48px;">Title &amp; history flags</h2>
+    <p style="max-width:60ch;">
+      This report does not include an odometer, salvage, or flood-title check. Those records come from state DMVs
+      and NMVTIS-approved providers under a separate paid data agreement — they are not part of any free public
+      API. If a full title history matters for this purchase, order one through an NMVTIS-approved provider
+      (listed at <a href="https://www.nmvtis.gov" target="_blank" rel="noopener">nmvtis.gov</a>) or a VIN-check
+      service that discloses its data provider.
+    </p>
+
+    <div class="disclaimer">
+      TrueVIN Reports is an independent lookup tool, not affiliated with NHTSA, any state DMV, or any automaker.
+      Recall and complaint data reflect what has been reported to NHTSA as of the time of this request and may
+      not be complete or current. This report is informational only and is not a substitute for an independent
+      pre-purchase inspection by a licensed mechanic.
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>© <span id="year"></span> TrueVIN Reports.</p>
+  </div>
+</footer>
+
+<script src="vin-api.js"></script>
+<script src="report.js"></script>
+</body>
+</html>
