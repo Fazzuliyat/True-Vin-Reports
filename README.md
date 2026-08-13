@@ -1,6 +1,6 @@
-# 🚘 TrueVIN Reports — Vehicle History & Recall Lookup
+# 🚘 ClearVIN Reports — Vehicle History & Recall Lookup
 
-**TrueVIN Reports** is an automated vehicle data and safety reporting system. It provides instant U.S. government VIN decoding, checks live recall and safety complaint databases, and includes a secure server-side payment architecture.
+**ClearVIN Reports** is an automated vehicle data and safety reporting system. It provides instant U.S. government VIN decoding, checks live recall and safety complaint databases, and includes a secure server-side payment architecture.
 
 ---
 
