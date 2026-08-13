@@ -60,7 +60,7 @@ img { max-width: 100%; }
 
 @media (max-width: 760px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-  .site-nav { position: fixed; inset: 65px 0 auto 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 10px 20px 20px; box-shadow: var(--shadow); transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .18s var(--ease), transform .18s var(--ease); }
+  .site-nav { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: 10px 20px 20px; box-shadow: var(--shadow); transform: translateY(-8px); opacity: 0; pointer-events: none; transition: opacity .18s var(--ease), transform .18s var(--ease); max-height: calc(100vh - 60px); overflow-y: auto; }
   .site-nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .site-nav a:not(.btn) { margin: 0; padding: 13px 4px; border-bottom: 1px solid var(--line); font-size: 1rem; }
   .site-nav .btn { margin: 14px 0 0; text-align: center; }
@@ -161,6 +161,7 @@ img { max-width: 100%; }
 .sample-card { display: flex; align-items: center; justify-content: space-between; gap: 22px; flex-wrap: wrap; background: var(--ink); color: #fff; border-radius: var(--radius); padding: 30px 34px; }
 .sample-card h3 { color: #fff; font-size: 1.3rem; }
 .sample-card p { color: #C3CDD6; margin-bottom: 0; max-width: 46ch; }
+@media (max-width: 560px) { .sample-card { padding: 22px; } }
 
 /* photo banner — dark gradient for readability, no colour tint */
 .photo-banner { padding: 0; }
@@ -170,8 +171,14 @@ img { max-width: 100%; }
 .banner-card-content { position: relative; z-index: 2; padding: 40px; max-width: 560px; color: #fff; }
 .banner-card-content h2 { color: #fff; font-size: clamp(1.5rem, 4vw, 2.1rem); }
 .banner-card-content p { color: #D3DCE3; }
+@media (max-width: 560px) { .banner-card-content { padding: 24px; } }
 
 .price-panel { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.price-panel-pay { min-width: 280px; flex: 1 1 280px; }
+@media (max-width: 560px) {
+  .price-panel { padding: 22px; }
+  .price-panel-pay { min-width: 0; flex-basis: 100%; }
+}
 .price-panel .amount { font-family: var(--display); font-size: 2.4rem; font-weight: 600; }
 .price-panel .amount small { font-family: var(--body); font-size: 1rem; color: var(--text-soft); font-weight: 400; }
 .price-includes { list-style: none; padding: 0; margin: 16px 0 0; font-size: .92rem; color: var(--text-soft); }
